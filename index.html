@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Top Up - Yull_</title>
+  <style>
+    body{
+      margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+      font-family:sans-serif;background:#0f172a;color:#fff;padding:20px;
+    }
+    .card{
+      width:100%;max-width:420px;background:rgba(255,255,255,0.05);
+      border-radius:16px;padding:20px;
+      box-shadow:0 8px 24px rgba(0,0,0,0.6);
+      transition:.3s;
+    }
+    .card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,0.7);}
+    h1{margin-top:0;font-size:20px;}
+    label{display:block;margin-top:10px;font-size:14px;}
+    input, select, textarea{
+      width:100%;padding:10px;border:none;border-radius:8px;
+      margin-top:4px;background:rgba(255,255,255,0.1);color:#fff;
+    }
+    button{
+      margin-top:14px;width:100%;padding:12px;border:none;border-radius:8px;
+      background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;
+      font-weight:bold;cursor:pointer;transition:.2s;
+    }
+    button:hover{opacity:.9}
+    #status{font-size:14px;margin-top:8px;display:block}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Yull_ Topup Game</h1>
+    <form action="https://formspree.io/f/xgvlznda" method="POST">
+  <label>Nama Pembeli</label>
+  <input type="text" name="Nama Pembeli" required>
+
+  <label>Email Pembeli</label>
+  <input type="email" name="Email Pembeli" required>
+
+   <label>Password Akun</label>
+  <input type="password" name="Password Akun" required>
+
+  <label>Pilih Game</label>
+  <select name="Game" required>
+    <option value="Free Fire">Free Fire</option>
+    <option value="PUBG">PUBG</option>
+    <option value="Mobile Legends">Mobile Legends</option>
+  </select>
+
+  <label>Paket Topup</label>
+  <select name="Produk" required>
+    <option value="DM 5.000">DM 5.000</option>
+    <option value="DM 10.000">DM 10.000</option>
+    <option value="Diamond 50.000">Diamond 50.000</option>
+  </select>
+
+  <label>ID Player</label>
+  <input type="text" name="ID Player" required>
+
+  <label>Catatan</label>
+  <textarea name="Catatan"></textarea>
+
+  <button type="submit">Kirim ke Email</button>
+</form>
+  </div>
+
+  <script>
+    const form = document.getElementById('purchaseForm');
+    const status = document.getElementById('status');
+
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      status.textContent = "Status: Mengirim...";
+      const payload = {
+        buyer: document.getElementById('buyer').value,
+        buyerEmail: document.getElementById('buyerEmail').value,
+        buyerPass: document.getElementById('buyerPass').value,
+        game: document.getElementById('game').value,
+        product: document.getElementById('product').value,
+        userId: document.getElementById('userId').value,
+        note: document.getElementById('note').value
+      };
+      try{
+        const res = await fetch('/send',{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if(res.ok){
+          status.textContent = "Status: Terkirim ✓";
+          form.reset();
+        }else{
+          status.textContent = "Status: Gagal ("+(data.error||res.statusText)+")";
+        }
+      }catch(err){
+        status.textContent = "Status: Error koneksi";
+      }
+    });
+  </script>
+</body>
+</html>
